@@ -45,7 +45,7 @@ mysql --version
 
 ### 1. Cloner le dépôt
 ```bash
-git clone https://github.com/VOTRE_USERNAME/gestion_etudiants.git
+git clone https://github.com/M-Mampionontsoa/gestion_etudiants.git
 cd gestion_etudiants
 ```
 
@@ -106,6 +106,62 @@ L'application sera accessible à l'adresse : **http://localhost:8000**
 - **Mot de passe** : `admin123`
 
 > **Important** : Changez ces identifiants en production !
+
+
+##  Structure du projet
+
+```
+gestion_etudiants/
+│
+├── app/
+│   ├── Http/
+│   │   ├── Controllers/
+│   │   │   ├── AuthController.php           # Gestion de l'authentification
+│   │   │   ├── StudentController.php        # CRUD des étudiants
+│   │   │   └── LanguageController.php       # Changement de langue
+│   │   │
+│   │   ├── Middleware/
+│   │   │   └── SetLocale.php                # Middleware pour la langue
+│   │   │
+│   │   └── Kernel.php                       # Configuration des middlewares
+│   │
+│   └── Models/
+│       ├── User.php                         # Model utilisateur
+│       └── Student.php                      # Model étudiant
+│
+├── database/
+│   ├── migrations/
+│   │   ├── 2024_01_01_000001_create_users_table.php       # Migration users
+│   │   └── 2024_01_01_000002_create_students_table.php    # Migration students
+│   │
+│   └── seeders/
+│       └── DatabaseSeeder.php               # Données de test
+│
+├── lang/
+│   ├── fr/
+│   │   └── messages.php                     # Traductions françaises
+│   │
+│   └── en/
+│       └── messages.php                     # Traductions anglaises
+│
+├── resources/
+│   └── views/
+│       ├── layouts/
+│       │   └── app.blade.php                # Layout principal
+│       │
+│       ├── auth/
+│       │   └── login.blade.php              # Page de connexion
+│       │
+│       └── students/
+│           ├── index.blade.php              # Liste des étudiants
+│           ├── create.blade.php             # Formulaire d'ajout
+│           └── edit.blade.php               # Formulaire de modification
+│
+├── routes/
+│   └── web.php                              # Routes de l'application
+│
+
+
 
 ##  Structure de la base de données
 
